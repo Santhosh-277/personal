@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year My Love ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* RESET & BODY */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', cursive;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#ff4d6d,#ff758f,#ffb3c6);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* ENTER SCREEN */
+#enterScreen{
+    position:fixed;
+    inset:0;
+    background:linear-gradient(135deg,#ff4d6d,#ff758f,#ffb3c6);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:9999;
+    flex-direction:column;
+    text-align:center;
+}
+
+#countdown{
+    font-size:2em;
+    margin-bottom:20px;
+    text-shadow:0 0 20px rgba(255,255,255,0.8);
+}
+
+.enter-box{
+    text-align:center;
+    background:rgba(255,255,255,0.2);
+    padding:30px 25px;
+    border-radius:30px;
+    box-shadow:0 0 50px rgba(255,255,255,0.6);
+    backdrop-filter:blur(15px);
+}
+
+.enter-box h2{
+    font-size:1.8em;
+    margin-bottom:10px;
+}
+
+.enter-box p{
+    margin-bottom:20px;
+}
+
+.enter-box button{
+    padding:14px 30px;
+    border:none;
+    border-radius:50px;
+    background:white;
+    color:#ff2f68;
+    font-size:1.1em;
+    cursor:pointer;
+    box-shadow:0 0 25px rgba(255,255,255,0.8);
+}
+
+/* MAIN CARD */
+.card{
+    width:100%;
+    max-width:400px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(16px);
+    border-radius:30px;
+    padding:24px 20px;
+    box-shadow:0 0 45px rgba(255,255,255,0.45);
+    text-align:center;
+    display:none;
+}
+
+/* HEADER */
+.header{
+    margin-bottom:18px;
+}
+
+.heart{
+    font-size:56px;
+    animation:beat 1.5s infinite;
+}
+
+.header h2{
+    margin-top:6px;
+    font-size:1.4em;
+}
+
+/* STORY BOX */
+.box{
+    display:none;
+    background:rgba(255,255,255,0.18);
+    border-radius:22px;
+    padding:22px 18px;
+    animation:fadeUp 0.6s ease forwards;
+    box-shadow:inset 0 0 20px rgba(255,255,255,0.25);
+}
+
+.box.active{
+    display:block;
+}
+
+.box p{
+    font-size:1.05em;
+    line-height:1.6;
+}
+
+/* BUTTON */
+.btn{
+    width:100%;
+    margin-top:18px;
+    padding:14px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(45deg,#fff,#ffe3ea);
+    color:#ff2f68;
+    font-size:1em;
+    cursor:pointer;
+    transition:0.35s;
+    box-shadow:0 0 18px rgba(255,255,255,0.6);
+}
+
+.btn:hover{
+    transform:scale(1.04);
+    box-shadow:0 0 35px rgba(255,255,255,1);
+}
+
+/* PHOTO */
+.photo{
+    width:100%;
+    max-width:260px;
+    height:auto;
+    border-radius:22px;
+    border:5px solid white;
+    box-shadow:0 0 45px rgba(255,255,255,0.9);
+    margin:10px auto 15px;
+    display:block;
+}
+
+/* YES / NO */
+.row{
+    display:flex;
+    gap:12px;
+    margin-top:15px;
+}
+
+.yes{
+    background:linear-gradient(45deg,#7CFF7C,#d9ffd9);
+    color:#155724;
+}
+
+.no{
+    background:linear-gradient(45deg,#ff9b9b,#ffd6d6);
+    color:#721c24;
+}
+
+/* FINAL MESSAGE */
+.final{
+    font-size:1.35em;
+    text-shadow:0 0 25px rgba(255,255,255,1);
+    animation:glow 2s infinite alternate;
+}
+
+/* ANIMATIONS */
+@keyframes beat{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.2)}
+}
+@keyframes fadeUp{
+    from{opacity:0;transform:translateY(15px)}
+    to{opacity:1;transform:translateY(0)}
+}
+@keyframes glow{
+    from{text-shadow:0 0 10px rgba(255,255,255,0.6)}
+    to{text-shadow:0 0 30px rgba(255,255,255,1)}
+}
+
+/* MOBILE */
+@media(max-height:650px){
+    .card{padding:18px 16px;}
+    .box p{font-size:1em;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <source src="image/love.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ENTER / COUNTDOWN SCREEN -->
+<div id="enterScreen">
+    <div id="countdown">3</div>
+    <div class="enter-box">
+        <h2>❤️ Happy New Year ❤️</h2>
+        <p>Tap to start our love Journey towards Upcoming years</p>
+        <button onclick="startStory()">MY LOVE💖</button>
+    </div>
+</div>
+
+<!-- MAIN STORY CARD -->
+<div class="card">
+
+    <div class="header">
+        <div class="heart">❤️</div>
+        <h2>Happy New Year My Alagiii</h2>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="box active" id="b1">
+        <p>
+            A new year begins…  
+            and my heart still chooses you ❤️
+        </p>
+        <button class="btn" onclick="nextStep(2)">
+            LOVE YOU MORE 💖
+        </button>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="box" id="b2">
+        <p>
+            This year, next year,  
+            and every year after that…  
+            I choose you 💕
+        </p>
+        <button class="btn" onclick="nextStep(3)">
+            A Beautiful Memory ✨
+        </button>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="box" id="b3">
+        <img src="image/sn.jpeg" class="photo">
+        <p>
+            You are my favorite memory  
+            in every chapter of my life 📸
+        </p>
+        <button class="btn" onclick="nextStep(4)">
+            One Question
+        </button>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="box" id="b4">
+        <p>Will you stay with me forever? </p>
+        <div class="row">
+            <button class="btn yes" onclick="nextStep(5)">YES 💖</button>
+            <button class="btn no">NO 🙈</button>
+        </div>
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="box" id="b5">
+        <p class="final">
+            Years may change,<br>
+            but my love for you<br>
+            never changes ❤️  
+            May this year be filled with more love and happiness. I Will Pray to God.
+            LOVE U NIVIMAAA
+        </p>
+    </div>
+
+</div>
+
+<script>
+// COUNTDOWN BEFORE ENTER
+let count = 3;
+const countdownEl = document.getElementById('countdown');
+const enterScreen = document.getElementById('enterScreen');
+
+const countdownInterval = setInterval(() => {
+    count--;
+    if(count <=0){
+        countdownEl.textContent = "🎉";
+        clearInterval(countdownInterval);
+    }else{
+        countdownEl.textContent = count;
+    }
+},1000);
+
+// START STORY AFTER TAP
+function startStory(){
+    enterScreen.style.display="none";
+    document.querySelector('.card').style.display="block";
+    document.getElementById('music').play();
+}
+
+// STORY FLOW
+function nextStep(step){
+    document.querySelectorAll('.box').forEach(b=>b.classList.remove('active'));
+    document.getElementById('b'+step).classList.add('active');
+}
+</script>
+
+</body>
+</html>
+
